@@ -1679,9 +1679,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name) || "M3 Dark".equals(name)) {
                 isDark = DARK;
-            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
+            } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name) || "M3 Light".equals(name)) {
                 isDark = LIGHT;
             }
             if (isDark == UNKNOWN) {
@@ -4012,7 +4012,7 @@ public class Theme {
                 new int[]    {          0,                             52,                            46,                            57,                            45,                            64,                            52,                            35,                            36,                            41,                            50,                            50,                            35,                            38,                            37,                            30}
                 );
         sortAccents(themeInfo);
-        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themes.add(themeInfo);
         themesDict.put("Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
@@ -4037,7 +4037,7 @@ public class Theme {
                 );
         sortAccents(themeInfo);
         themes.add(themeInfo);
-        themesDict.put("Dark Blue", currentNightTheme = themeInfo);
+        themesDict.put("Dark Blue", themeInfo);
 
         themeInfo = new ThemeInfo();
         themeInfo.name = "Arctic Blue";
@@ -4111,6 +4111,26 @@ public class Theme {
         themes.add(themeInfo);
         themesDict.put("Night", themeInfo);
 
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "M3 Light";
+        themeInfo.assetName = "m3_light.attheme";
+        themeInfo.previewBackgroundColor = 0xFFFFFBFF;
+        themeInfo.previewInColor = 0xFFFEEEE4;
+        themeInfo.previewOutColor = 0xFF88511E;
+        themeInfo.sortIndex = 6;
+        themes.add(currentDayTheme = defaultTheme = themeInfo);
+        themesDict.put(themeInfo.name, themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "M3 Dark";
+        themeInfo.assetName = "m3_dark.attheme";
+        themeInfo.previewBackgroundColor = 0xFF221A14;
+        themeInfo.previewInColor = 0xFF382F28;
+        themeInfo.previewOutColor = 0xFFFFB77D;
+        themeInfo.sortIndex = 7;
+        themes.add(currentNightTheme = themeInfo);
+        themesDict.put(themeInfo.name, themeInfo);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             themeInfo = new ThemeInfo();
             themeInfo.name = "Monet Light";
@@ -4118,7 +4138,7 @@ public class Theme {
             themeInfo.previewBackgroundColor = MonetUtils.getColor("n1_10");
             themeInfo.previewInColor = MonetUtils.getColor("n1_50");
             themeInfo.previewOutColor = MonetUtils.getColor("a1_600");
-            themeInfo.sortIndex = 6;
+            themeInfo.sortIndex = 8;
             themes.add(themeInfo);
             themesDict.put(themeInfo.name, themeInfo);
 
@@ -4128,7 +4148,7 @@ public class Theme {
             themeInfo.previewBackgroundColor = MonetUtils.getColor("n1_900");
             themeInfo.previewInColor = MonetUtils.getColor("n1_800");
             themeInfo.previewOutColor = MonetUtils.getColor("a1_200");
-            themeInfo.sortIndex = 7;
+            themeInfo.sortIndex = 9;
             themes.add(themeInfo);
             themesDict.put(themeInfo.name, themeInfo);
 
@@ -4138,7 +4158,7 @@ public class Theme {
             themeInfo.previewBackgroundColor = MonetUtils.getColor("mBlack");
             themeInfo.previewInColor = MonetUtils.getColor("n1_800");
             themeInfo.previewOutColor = MonetUtils.getColor("a1_200");
-            themeInfo.sortIndex = 8;
+            themeInfo.sortIndex = 10;
             themes.add(themeInfo);
             themesDict.put(themeInfo.name, themeInfo);
         }
@@ -4191,15 +4211,13 @@ public class Theme {
         ThemeInfo applyingTheme = null;
         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
         try {
-            final ThemeInfo themeDarkBlue = themesDict.get("Dark Blue");
-
             String theme = preferences.getString("theme", null);
             if ("Default".equals(theme)) {
-                applyingTheme = themesDict.get("Blue");
+                applyingTheme = themesDict.get("M3 Light");
                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if ("Dark".equals(theme)) {
-                applyingTheme = themeDarkBlue;
-                applyingTheme.currentAccentId = 9;
+                applyingTheme = themesDict.get("M3 Dark");
+                applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if (theme != null) {
                 applyingTheme = themesDict.get(theme);
                 if (applyingTheme != null && !themeConfig.contains("lastDayTheme")) {
@@ -4211,11 +4229,11 @@ public class Theme {
 
             theme = preferences.getString("nighttheme", null);
             if ("Default".equals(theme)) {
-                applyingTheme = themesDict.get("Blue");
-                applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
+                currentNightTheme = themesDict.get("M3 Dark");
+                currentNightTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if ("Dark".equals(theme)) {
-                currentNightTheme = themeDarkBlue;
-                themeDarkBlue.currentAccentId = 9;
+                currentNightTheme = themesDict.get("M3 Dark");
+                currentNightTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if (theme != null) {
                 ThemeInfo t = themesDict.get(theme);
                 if (t != null) {
@@ -6917,7 +6935,7 @@ public class Theme {
             currentThemeDeleted = true;
         }
         if (themeInfo == currentNightTheme) {
-            currentNightTheme = themesDict.get("Dark Blue");
+            currentNightTheme = themesDict.get("M3 Dark");
         }
 
         themeInfo.removeObservers();
@@ -7302,7 +7320,7 @@ public class Theme {
                         if (currentDayTheme == info) {
                             currentDayTheme = defaultTheme;
                         } else if (currentNightTheme == info) {
-                            currentNightTheme = themesDict.get("Dark Blue");
+                            currentNightTheme = themesDict.get("M3 Dark");
                             isNightTheme = true;
                         }
                         if (currentTheme == info) {

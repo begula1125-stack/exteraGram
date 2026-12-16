@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="exteraGram">
+  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="ExteraM3">
 </p>
 
-<h1 align="center">exteraGram</h1>
+<h1 align="center">ExteraM3</h1>
 
 <p align="center">
-  A third-party Telegram client for Android, built on the
+  A Material 3 fork of exteraGram, built on the
   <a href="https://github.com/DrKLO/Telegram">official sources</a>.
 </p>
 
@@ -41,7 +41,7 @@ ARM build. `beta` is a universal ARM build with beta naming.
 ### Requirements
 
 - Android Studio with support for Android Gradle Plugin 9.1, or just JDK 17 and the command line
-- Android SDK 36 and NDK 29.0.14206865
+- Android SDK 37 and NDK 29.0.14206865
 - Python 3.11 for the `full` flavor, on `PATH` as `python3.11` or set as `python.build` in
   `local.properties`
 
@@ -49,7 +49,7 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 1. Clone the repository with its submodules:
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/exteraSquad/exteraGram.git
+   git clone --recursive --shallow-submodules <your-fork-url>
    ```
    If you cloned without `--recursive`:
    ```bash
@@ -80,6 +80,23 @@ ARM build. `beta` is a universal ARM build with beta naming.
 
 A `full` build compiles the plugins SDK from `plugins-pysdk/` and downloads a prebuilt plugin
 analyzer from GitHub; the analyzer is cached in `Tools/temp` for offline builds.
+
+### CI builds
+
+`.github/workflows/build-m3.yml` builds signed `arm64` release APKs on GitHub Actions. Configure
+these repository secrets before the first run:
+
+| Secret | Purpose |
+| --- | --- |
+| `APP_ID`, `APP_HASH` | Telegram API credentials |
+| `MAPS_V2_API` | Google Maps key |
+| `KEYSTORE_BASE64` | base64-encoded `TMessagesProj/config/exteraGram.jks` |
+| `SIGNING_KEY_STORE_PASSWORD` | keystore password |
+| `SIGNING_KEY_ALIAS` | key alias |
+| `SIGNING_KEY_PASSWORD` | key password |
+
+Run it from **Actions → Build ExteraM3 → Run workflow** and pick `lite`, `full` or `both`. Pushing a
+`v*` tag builds the `lite` variant. The APK and ProGuard mapping are uploaded as workflow artifacts.
 
 ## Translations
 
