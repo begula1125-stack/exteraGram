@@ -140,7 +140,7 @@ jobs:
           retention-days: 30
 
   full:
-    if: github.event_name == 'workflow_dispatch' && (inputs.variant == 'full' || inputs.variant == 'both')
+    if: github.event_name == 'push' || inputs.variant == 'full' || inputs.variant == 'both'
     runs-on: ubuntu-latest
     timeout-minutes: 360
 

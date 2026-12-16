@@ -96,7 +96,7 @@ these repository secrets before the first run:
 | `SIGNING_KEY_PASSWORD` | key password |
 
 Run it from **Actions → Build ExteraM3 → Run workflow** and pick `lite`, `full` or `both`. Pushing a
-`v*` tag builds the `lite` variant. The APK and ProGuard mapping are uploaded as workflow artifacts.
+`v*` tag builds both variants. The APK and ProGuard mapping are uploaded as workflow artifacts.
 
 ## Translations
 
