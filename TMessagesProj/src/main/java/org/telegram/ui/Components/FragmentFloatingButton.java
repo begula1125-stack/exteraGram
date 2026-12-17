@@ -23,8 +23,8 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.utils.ViewOutlineProviderImpl;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.md3.Md3Design;
 import com.exteragram.messenger.utils.ui.FabUiHelper;
-import com.exteragram.messenger.utils.ui.UIUtil;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl;
@@ -177,19 +177,19 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
                 setBackground(themedBackground = Theme.createInsetRoundRectDrawable(themedBackgroundPressedColor = pressedColor, rad, dp(FabUiHelper.getSubFabPaddingDp())));
             }
         } else {
-            final int iconColor = Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider);
+            final int iconColor = Md3Design.onPrimaryContainer();
             if (iconColor != themedIconColor || !themedIconColorSet) {
                 themedIconColor = iconColor;
                 themedIconColorSet = true;
                 imageView.setColorFilter(iconColor, PorterDuff.Mode.SRC_IN);
             }
-            progressView.setProgressColor(Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider));
-            final int color = Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider);
-            final int pressedColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed, resourcesProvider);
+            progressView.setProgressColor(Md3Design.onPrimaryContainer());
+            final int color = Md3Design.primaryContainer();
+            final int pressedColor = Md3Design.pressed(color, Md3Design.onPrimaryContainer());
             if (!recolorBackground || color != themedBackgroundColor || pressedColor != themedBackgroundPressedColor) {
                 themedBackgroundColor = color;
                 themedBackgroundPressedColor = pressedColor;
-                setBackground(themedBackground = UIUtil.createFabBackground(FabUiHelper.getFabSizeDp(), color, pressedColor));
+                setBackground(themedBackground = Md3Design.fabBackground(FabUiHelper.getFabSizeDp(), FabUiHelper.getFabCornerRadiusDp()));
             }
         }
     }

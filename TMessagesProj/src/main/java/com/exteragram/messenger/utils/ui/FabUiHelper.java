@@ -42,7 +42,7 @@ public final class FabUiHelper {
     }
 
     public static boolean isMaterial3Fab() {
-        return ExteraConfig.getNewFabStyle();
+        return true;
     }
 
     public static int getFabSizeDp() {

@@ -29,6 +29,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.utils.ui.ChatHeaderUiHelper;
 import com.exteragram.messenger.config.BottomNavigationBar;
 import com.exteragram.messenger.feed.FeedController;
 import com.exteragram.messenger.feed.FeedConfig;
@@ -552,7 +553,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
         if (!(layoutParams instanceof ViewGroup.MarginLayoutParams marginLayoutParams)) {
             return;
         }
-        int leftMargin = dp(ExteraConfig.getNewChatHeaderStyle() ? 12 : 0) + headerAvatarShift;
+        int leftMargin = dp(ChatHeaderUiHelper.isMaterial3ChatHeaderStyle() ? 12 : 0) + headerAvatarShift;
         if (marginLayoutParams.leftMargin != leftMargin) {
             marginLayoutParams.leftMargin = leftMargin;
             chatContainer.chatActivity.avatarContainer.setLayoutParams(marginLayoutParams);

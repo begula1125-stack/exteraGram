@@ -4,6 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 
 import androidx.annotation.ColorInt;
+import androidx.core.graphics.ColorUtils;
 
 import com.exteragram.messenger.utils.ui.MonetUtils;
 
@@ -235,12 +236,24 @@ public final class Md3Design {
                 AndroidUtilities.dp(SHAPE_FULL), surfaceContainerHigh());
     }
 
+    /** MD3 large FAB surface: primary container fill, tonal pressed state. */
+    public static Drawable fabBackground(int sizeDp, float radiusDp) {
+        return Theme.createSimpleSelectorRoundRectDrawable(
+                AndroidUtilities.dp(radiusDp), primaryContainer(), pressed(primaryContainer(), onPrimaryContainer()));
+    }
+
     public static boolean blurAllowed() {
         return false;
     }
 
     public static boolean glassAllowed() {
         return false;
+    }
+
+    /** Standard MD3 pressed state layer: content blended 12% over container. */
+    @ColorInt
+    public static int pressed(@ColorInt int container, @ColorInt int content) {
+        return ColorUtils.blendARGB(container, content, 0.12f);
     }
 
     @ColorInt

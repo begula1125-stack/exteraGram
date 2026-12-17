@@ -60,22 +60,35 @@ UI work is real source (no mockups). No APK is claimed as built.
 - [x] `org.gradle.jvmargs` lowered from `-Xmx8192M` to `-Xmx3g` so the daemon fits
       this device (and ordinary CI runners).
 
+- [x] MD3 surfaces switched on permanently (the pre-existing exteraGram MD3 render paths are
+      now the only paths; the toggles were removed from Appearance):
+      `ChatHeaderUiHelper.isMaterial3ChatHeaderStyle()`, `MainTabsUiHelper.isMaterial3NavigationBar()`,
+      `FabUiHelper.isMaterial3Fab()`, `ProfileUiHelper.isMaterial3Style()` all return `true`.
+      `ActionBar`/`FeedActivity` now read the same predicate instead of the raw preference, so
+      header metrics stay consistent.
+- [x] MD3 FAB: `FragmentFloatingButton` main button paints `Md3Design.primaryContainer()` with
+      `onPrimaryContainer` icon/progress, pressed state = 12% content blend, shape from
+      `FabUiHelper.getFabCornerRadiusDp()` (56 dp, 16 dp corner). `LoginActivity` FAB matches.
+- [x] Appearance screen: removed the now-forced MD3 toggles (chat header, nav bar, FAB, profile
+      actions) and the whole dead "Blur options" section (glass outline, glass message menu,
+      header blur) since glass/blur can no longer be enabled.
+
 ## Not done / next
 
 - [ ] Screen-by-screen MD3 polish (chat list top bar, composer, settings rows) — additive,
       each screen its own patch; see queue below.
-- [ ] Wire `Md3Design` into `DialogsActivity`, `ChatActivity`, profile buttons
-      (`ProfileButtonsGlass` → MD3 filled/tonal buttons).
+- [ ] Wire `Md3Design` into `DialogsActivity` toolbar and `ChatActivity` composer. Profile
+      actions already render through the forced MD3 `ProfileActionsView` path.
 - [ ] Build verification on x86_64 (GitHub Actions workflow `.github/workflows/build-m3.yml`
       already updated to `ExteraMD3`; needs repo secrets `APP_ID`, `APP_HASH`, `MAPS_V2_API`).
 
 ## UI work queue (low risk first)
 
-1. `DialogsActivity` — toolbar surface, FAB, folder tabs underline.
+1. `DialogsActivity` — toolbar surface, folder tabs underline (FAB done, folder tabs via forced MD3 nav bar).
 2. `ChatActivity` — composer pill + send FAB, reply panel, emoji panel background.
 3. Settings fragments using the classic Telegram cell stack — row cards.
-4. `ProfileActivity` — replace `ProfileButtonsGlass` with MD3 filled tonal buttons.
-5. `ActionBar` popup menus — MD3 menu surface.
+4. ~~`ProfileActivity` — MD3 profile buttons~~ (done: `ProfileUiHelper.isMaterial3Style()` forced on).
+5. `ActionBar` popup menus — MD3 menu surface (menu color already comes from MD3 attheme keys; corner radius still legacy nine-patch).
 
 ## Build recipe (x86_64)
 

@@ -61,7 +61,7 @@ public final class ChatHeaderUiHelper {
     }
 
     public static boolean isMaterial3ChatHeaderStyle() {
-        return ExteraConfig.getNewChatHeaderStyle();
+        return true;
     }
 
     public static int getChatAvatarSizeDp() {

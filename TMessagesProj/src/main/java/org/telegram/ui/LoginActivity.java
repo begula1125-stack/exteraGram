@@ -107,6 +107,7 @@ import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.md3.Md3Design;
 import com.exteragram.messenger.components.QrCodeLoginView;
 import com.exteragram.messenger.utils.AppUtils;
 import com.exteragram.messenger.utils.ui.FabUiHelper;
@@ -8696,14 +8697,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         radialProgressView.setProgressColor(Theme.getColor(Theme.key_chats_actionBackground));
 
         floatingButton.updateColors();
-        floatingButton.setBackground(UIUtil.createFabBackground(56,
-                Theme.getColor(Theme.key_featuredStickers_addButton),
-                Theme.getColor(Theme.key_featuredStickers_addButtonPressed)));
+        floatingButton.setBackground(Md3Design.fabBackground(56, 16f));
         floatingButton.setOutlineProvider(ExteraConfig.getSquareFab()
                 ? ViewOutlineProviderImpl.boundsWithPaddingRoundRect(0, dp(16))
                 : ViewOutlineProviderImpl.BOUNDS_OVAL);
-        floatingButtonIcon.setColor(Theme.getColor(Theme.key_chats_actionIcon));
-        floatingButtonIcon.setBackgroundColor(Theme.getColor(Theme.key_chats_actionBackground));
+        floatingButtonIcon.setColor(Md3Design.onPrimaryContainer());
+        floatingButtonIcon.setBackgroundColor(Md3Design.primaryContainer());
 
         for (SlideView slideView : views) {
             slideView.updateColors();
