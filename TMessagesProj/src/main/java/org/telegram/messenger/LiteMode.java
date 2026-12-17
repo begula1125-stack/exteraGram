@@ -203,6 +203,9 @@ public class LiteMode {
     }
 
     private static int preprocessFlag(int flag) {
+        // ExteraMD3: no glassmorphism anywhere - blur-backed glass surfaces and the
+        // Liquid Glass shader stay off even if an older config or preset enables them.
+        flag &= ~(FLAG_LIQUID_GLASS | FLAG_CHAT_BLUR);
         if ((flag & FLAG_ANIMATED_EMOJI_KEYBOARD) > 0) {
             flag = flag & ~FLAG_ANIMATED_EMOJI_KEYBOARD | (UserConfig.hasPremiumOnAccounts() ? FLAG_ANIMATED_EMOJI_KEYBOARD_PREMIUM : FLAG_ANIMATED_EMOJI_KEYBOARD_NOT_PREMIUM);
         }

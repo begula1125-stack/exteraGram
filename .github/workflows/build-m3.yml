@@ -1,4 +1,4 @@
-name: Build ExteraM3
+name: Build ExteraMD3
 
 on:
   workflow_dispatch:
@@ -126,7 +126,7 @@ jobs:
       - name: Upload lite APK
         uses: actions/upload-artifact@v4
         with:
-          name: ExteraM3-lite-arm64
+          name: ExteraMD3-lite-arm64
           path: TMessagesProj/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -134,7 +134,7 @@ jobs:
       - name: Upload lite mapping
         uses: actions/upload-artifact@v4
         with:
-          name: ExteraM3-lite-mapping
+          name: ExteraMD3-lite-mapping
           path: TMessagesProj/build/outputs/mapping/**/mapping.txt
           if-no-files-found: warn
           retention-days: 30
@@ -237,7 +237,7 @@ jobs:
       - name: Upload full APK
         uses: actions/upload-artifact@v4
         with:
-          name: ExteraM3-full-arm64
+          name: ExteraMD3-full-arm64
           path: TMessagesProj/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -245,7 +245,7 @@ jobs:
       - name: Upload full mapping
         uses: actions/upload-artifact@v4
         with:
-          name: ExteraM3-full-mapping
+          name: ExteraMD3-full-mapping
           path: TMessagesProj/build/outputs/mapping/**/mapping.txt
           if-no-files-found: warn
           retention-days: 30

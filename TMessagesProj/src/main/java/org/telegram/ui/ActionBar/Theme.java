@@ -1679,7 +1679,7 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name) || "M3 Dark".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name) || "M3 Dark".equals(name) || "M3 AMOLED".equals(name)) {
                 isDark = DARK;
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name) || "M3 Light".equals(name)) {
                 isDark = LIGHT;
@@ -4129,6 +4129,16 @@ public class Theme {
         themeInfo.previewOutColor = 0xFFFFB77D;
         themeInfo.sortIndex = 7;
         themes.add(currentNightTheme = themeInfo);
+        themesDict.put(themeInfo.name, themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "M3 AMOLED";
+        themeInfo.assetName = "m3_amoled.attheme";
+        themeInfo.previewBackgroundColor = 0xFF000000;
+        themeInfo.previewInColor = 0xFF141414;
+        themeInfo.previewOutColor = 0xFFFFB77D;
+        themeInfo.sortIndex = 8;
+        themes.add(themeInfo);
         themesDict.put(themeInfo.name, themeInfo);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

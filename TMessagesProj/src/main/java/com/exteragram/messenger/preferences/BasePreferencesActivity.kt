@@ -27,6 +27,7 @@ import androidx.core.util.Consumer
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.exteragram.messenger.preferences.utils.SettingsRegistry
 import com.exteragram.messenger.utils.ui.ChatHeaderUiHelper
+import com.exteragram.messenger.md3.Md3Design
 import com.exteragram.messenger.utils.ui.PopupUtils
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.AndroidUtilities.dp
@@ -92,7 +93,7 @@ abstract class BasePreferencesActivity : BaseFragment() {
         }
 
         val contentView = HeaderContentView(context)
-        contentView.setBackgroundColor(getThemedColor(Theme.key_windowBackgroundGray))
+        contentView.setBackgroundColor(Md3Design.surface())
 
         actionBar.menu ?: actionBar.createMenu()
 
@@ -135,7 +136,7 @@ abstract class BasePreferencesActivity : BaseFragment() {
 
         if (hasHeaderFade()) {
             headerFadeView = View(context).apply {
-                background = simpleGlass.createActionBarFadeDrawable(this)
+                background = Theme.createRoundRectDrawable(0, Md3Design.surface())
             }
             contentView.addView(headerFadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.TOP))
         }
@@ -177,7 +178,7 @@ abstract class BasePreferencesActivity : BaseFragment() {
         }
 
         override fun updateColors() {
-            setBackgroundColor(getThemedColor(Theme.key_windowBackgroundGray))
+            setBackgroundColor(Md3Design.surface())
         }
     }
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="ExteraM3">
+  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="ExteraMD3">
 </p>
 
-<h1 align="center">ExteraM3</h1>
+<h1 align="center">ExteraMD3</h1>
 
 <p align="center">
   A Material 3 fork of exteraGram, built on the
@@ -95,7 +95,7 @@ these repository secrets before the first run:
 | `SIGNING_KEY_ALIAS` | key alias |
 | `SIGNING_KEY_PASSWORD` | key password |
 
-Run it from **Actions → Build ExteraM3 → Run workflow** and pick `lite`, `full` or `both`. Pushing a
+Run it from **Actions → Build ExteraMD3 → Run workflow** and pick `lite`, `full` or `both`. Pushing a
 `v*` tag builds both variants. The APK and ProGuard mapping are uploaded as workflow artifacts.
 
 ## Translations
