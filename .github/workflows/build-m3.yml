@@ -95,8 +95,8 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/exteraGram.jks
           cat > API_KEYS <<EOF
           APP_ID = $APP_ID
-          APP_HASH = "$APP_HASH"
-          MAPS_V2_API = "$MAPS_V2_API"
+          APP_HASH = $APP_HASH
+          MAPS_V2_API = $MAPS_V2_API
           SIGNING_KEY_PASSWORD = $SIGNING_KEY_PASSWORD
           SIGNING_KEY_ALIAS = $SIGNING_KEY_ALIAS
           SIGNING_KEY_STORE_PASSWORD = $SIGNING_KEY_STORE_PASSWORD
@@ -203,8 +203,8 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/exteraGram.jks
           cat > API_KEYS <<EOF
           APP_ID = $APP_ID
-          APP_HASH = "$APP_HASH"
-          MAPS_V2_API = "$MAPS_V2_API"
+          APP_HASH = $APP_HASH
+          MAPS_V2_API = $MAPS_V2_API
           SIGNING_KEY_PASSWORD = $SIGNING_KEY_PASSWORD
           SIGNING_KEY_ALIAS = $SIGNING_KEY_ALIAS
           SIGNING_KEY_STORE_PASSWORD = $SIGNING_KEY_STORE_PASSWORD
