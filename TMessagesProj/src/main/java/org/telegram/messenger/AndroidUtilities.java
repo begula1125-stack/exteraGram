@@ -1032,6 +1032,18 @@ public class AndroidUtilities {
     public static File getLogsDir() {
         try {
             if (Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState())) {
+                File dir = new File(Environment.getExternalStorageDirectory(), "extlog");
+                if (!dir.exists()) {
+                    dir.mkdirs();
+                }
+                if (dir.isDirectory() && dir.canWrite()) {
+                    return dir;
+                }
+            }
+        } catch (Exception e) {
+        }
+        try {
+            if (Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState())) {
                 File path = ApplicationLoader.applicationContext.getExternalFilesDir(null);
                 File dir = new File(path.getAbsolutePath() + "/logs");
                 dir.mkdirs();

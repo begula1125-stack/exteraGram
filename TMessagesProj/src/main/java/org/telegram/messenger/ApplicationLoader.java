@@ -309,6 +309,7 @@ public class ApplicationLoader extends Application implements Provider {
 
         }
         super.onCreate();
+        BuildVars.LOGS_ENABLED = true;
         if (AppProcess.isPluginAnalyzer()) {
             return;
         }
